@@ -1,85 +1,61 @@
-# 🛡️ SecureLab: OWASP Top 10 Security Training Platform
+# 🛡️ SecureLab
 
-SecureLab is a hands-on, interactive security training platform built for
-learning how the OWASP Top 10 vulnerabilities actually work and how to fix
-them. Run a real attack (SQL injection, XSS, CSRF, command injection, and
-more), flip a switch, and watch the exact same attack get blocked by a
-secure implementation, side by side.
+**An interactive playground for understanding the OWASP Top 10 — by breaking things, then fixing them.**
 
-It also includes an AI-powered vulnerability scanner that analyzes URLs,
-source code, or raw HTTP requests and returns a structured OWASP-aligned
-security report, including a downloadable, shareable HTML report for URL
-scans.
+SecureLab is a hands-on security training platform built around a simple idea: the fastest way to understand a vulnerability is to exploit it yourself, then flip a switch and watch the exact same attack fail against a hardened implementation. Seven classic attack classes, side-by-side vulnerable and secure modes, and an AI-powered scanner that turns raw code, URLs, or HTTP requests into an OWASP-aligned security report.
 
-## 🌐 Live Demo
+**Live demo:** [securelab.vercel.app](https://securelab.vercel.app)
 
-**SecureLab:** https://securelab.vercel.app 
+---
 
-## ✨ Features
+## What's inside
 
-- **7 interactive attack modules**, each with a *Vulnerable* and *Secure*
-  mode toggle: SQL Injection, XSS, Broken Authentication, Broken Access
-  Control, CSRF, Command Injection, and IDOR
-- **AI Vulnerability Scanner**: paste a URL, source code (26 languages), or
-  a raw HTTP request and get back a structured OWASP-aligned report with
-  evidence, impact, and copy-paste-ready fixes, powered by the Groq API
-  (with automatic fallback across models for reliability)
-- **Downloadable HTML security reports** for URL scans
-- **Live CSRF simulation**: configurable victim account, real-time balance,
-  session cookies, and single-use token handling
-- **Progress tracking**: exploits found, completion percentage, per-module
-  status
-- **Fully responsive** across desktop, tablet, and mobile
-- **OWASP Top 10 (2021) reference** built in
+- **Seven attack modules**, each with a toggle between *Vulnerable* and *Secure* implementations: SQL Injection, XSS, Broken Authentication, Broken Access Control, CSRF, Command Injection, and IDOR
+- **AI Vulnerability Scanner** — paste a URL, a snippet of source code (26 languages supported), or a raw HTTP request, and get back a structured report with evidence, impact analysis, and fixes you can copy straight into your codebase. Powered by the Groq API, with automatic fallback across models if the primary one is overloaded
+- **Downloadable HTML reports** for URL scans, ready to share with a team or attach to a ticket
+- **A live CSRF simulation** — a configurable victim account, real-time balance updates, session cookie handling, and single-use tokens, so the attack feels real instead of theoretical
+- **Progress tracking** across exploits found, module completion, and overall status
+- **Responsive design** that works cleanly on desktop, tablet, and mobile
+- **Built-in OWASP Top 10 (2021) reference** for quick lookups while you work
 
-## 🎓 Educational use only
+## Why it exists
 
-SecureLab is a **passive, client-side simulator**. It does not send attacks
-to real target systems. It's modeled on intentionally vulnerable training
-environments like OWASP Juice Shop, DVWA, and WebGoat, and is meant purely
-for learning. Do not use the techniques demonstrated here against systems
-you don't own or have explicit permission to test.
+Most people learn the OWASP Top 10 from slide decks and CVE writeups. SecureLab takes a different approach, drawing on the same philosophy as tools like OWASP Juice Shop, DVWA, and WebGoat: let people run the actual attack against an actual (simulated) vulnerable system, see it succeed, and then see precisely what code change closes the hole.
 
-## 🧱 Tech Stack
+> **Educational use only.** SecureLab is a passive, client-side simulator — it never sends attacks to real target systems. The techniques it demonstrates are for learning. Do not use them against systems you don't own or don't have explicit permission to test.
 
-| Layer      | Technology                                                     |
-|------------|-----------------------------------------------------------------|
-| Framework  | React 18                                                         |
-| Build tool | Vite                                                             |
-| Language   | JavaScript (ES2020+) with JSX, compiled via Vite's React plugin  |
-| Styling    | Modern CSS; Tailwind installed and configured, not currently used for visual styling |
-| AI Scanner | Groq API (GPT-OSS 120B, with automatic fallback)                 |
-| State      | React Context (no external state library)                        |
+## Tech stack
 
-## 🛠️ Installation
+| Layer | Technology |
+|---|---|
+| Framework | React 18 |
+| Build tool | Vite |
+| Language | JavaScript (ES2020+) with JSX |
+| Styling | Modern CSS (Tailwind is configured but not currently driving the visual design) |
+| AI Scanner | Groq API (GPT-OSS 120B, with automatic model fallback) |
+| State management | React Context — no external state library |
 
-Requires [Node.js](https://nodejs.org) 18 or later.
+## Getting started
 
-**1. Clone the repository**
+**Requirements:** Node.js 18 or later
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/haanimudassir/CYS-Projects.git
 cd CYS-Projects/SecureLab
-```
 
-**2. Install dependencies**
-
-```bash
+# 2. Install dependencies
 npm install
-```
 
-**3. Start the development server**
-
-```bash
+# 3. Start the dev server
 npm run dev
 ```
 
-No `.env` file or API key setup needed to run the app; see
-[Environment variables](#environment-variables) below for why.
+Open the URL Vite prints in your terminal — typically **http://localhost:5173**.
 
-Open the URL Vite prints (usually http://localhost:5173).
+No `.env` file or API key setup is needed to get the app running. See [Environment variables](#environment-variables) for why.
 
-### Build for production
+### Building for production
 
 ```bash
 npm run build      # outputs to dist/
@@ -88,38 +64,30 @@ npm run preview    # serve the production build locally to sanity-check it
 
 ### Environment variables
 
-**None required.** The Groq API key is entered by the user directly in the
-app's UI (AI Scanner panel) and stored only in `sessionStorage` for that
-browser tab. It's never read from an environment variable or build-time
-config. Anyone using the deployed site brings their own free key from
-[console.groq.com](https://console.groq.com).
+None required. The Groq API key is entered directly by the user in the AI Scanner panel and stored only in `sessionStorage` for that browser tab — it's never read from an environment variable or baked into the build. Anyone using the deployed site brings their own free key from [console.groq.com](https://console.groq.com).
 
-## 📱 Usage
+## How to use it
 
-1. Open the app in your browser at `http://localhost:5173`.
-2. Pick an attack module from the sidebar: SQL Injection, XSS, Broken
-   Auth, Access Control, CSRF, Command Injection, or IDOR.
-3. Run the attack in **Vulnerable** mode and see it succeed.
-4. Flip the mode toggle to **Secure** and run the same attack again to see
-   it get blocked.
-5. Head to **AI Vuln Scanner** to try the AI-powered scanner: paste a URL,
-   source code, or an HTTP request, enter a free Groq API key
-   (from [console.groq.com](https://console.groq.com)), and run a scan.
+1. Open the app at `http://localhost:5173`.
+2. Pick an attack module from the sidebar — SQL Injection, XSS, Broken Auth, Access Control, CSRF, Command Injection, or IDOR.
+3. Run the attack in **Vulnerable** mode and watch it succeed.
+4. Flip the toggle to **Secure** mode and run the same attack again — this time it gets blocked.
+5. Head to **AI Vuln Scanner**, drop in a URL, source code, or an HTTP request, enter a free Groq API key, and run a scan.
 
-## 🗺️ OWASP Coverage
+## OWASP coverage
 
-| Module                 | OWASP Category                                          |
-|-------------------------|-----------------------------------------------------------|
-| SQL Injection            | A03:2021 Injection                                        |
-| XSS                       | A03:2021 Injection                                        |
-| Broken Authentication      | A07:2021 Identification & Authentication Failures            |
-| Broken Access Control       | A01:2021 Broken Access Control                               |
-| CSRF                         | A01:2021 Broken Access Control                               |
-| Command Injection             | A03:2021 Injection                                        |
-| IDOR                            | A01:2021 Broken Access Control                              |
+| Module | OWASP Category (2021) |
+|---|---|
+| SQL Injection | A03: Injection |
+| XSS | A03: Injection |
+| Broken Authentication | A07: Identification & Authentication Failures |
+| Broken Access Control | A01: Broken Access Control |
+| CSRF | A01: Broken Access Control |
+| Command Injection | A03: Injection |
+| IDOR | A01: Broken Access Control |
 
-## 💡 Troubleshooting & Tips
+## Troubleshooting & tips
 
-- **Groq API Errors**: If the AI Scanner fails, check that your API key is active at [://groq.com](https://://groq.com) and that you haven't hit your rate limits. The app will automatically attempt to fall back to alternative models if the primary 120B model is congested.
-- **Vite Port Conflicts**: If port `5173` is already in use by another project, Vite will automatically spin up on the next available port (e.g., `5174`). Check your terminal output for the exact local URL.
-- **Session Reset**: Because your API key and progress tracking are saved in `sessionStorage`, closing the browser tab will securely wipe your key and reset your module completion stats.
+- **Groq API errors** — Confirm your key is active at [console.groq.com](https://console.groq.com) and that you haven't hit a rate limit. If the primary 120B model is congested, the app automatically retries against alternative models.
+- **Port conflicts** — If 5173 is taken, Vite spins up the next available port (5174, etc.) automatically. Check your terminal output for the exact address.
+- **Session resets** — Your API key and progress live in `sessionStorage` by design, so closing the browser tab wipes your key and resets module completion stats. This is a feature, not a bug — it means nothing sensitive lingers after you're done.
